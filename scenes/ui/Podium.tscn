@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://cfq0ad78s67a0"]
+
+[ext_resource type="Script" uid="uid://c7r2o4nu4q0x7" path="res://scenes/ui/Podium.gd" id="1_f82yb"]
+
+[node name="Podium" type="Control" unique_id=1661851482]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f82yb")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=291249902]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.05, 0.05, 0.08, 0.85)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=58377759]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Content" type="VBoxContainer" parent="Center" unique_id=1062081071]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Center/Content" unique_id=1551945262]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.55, 0.3, 1)
+theme_override_font_sizes/font_size = 36
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="PodiumRow" type="HBoxContainer" parent="Center/Content" unique_id=1308253806]
+layout_mode = 2
+
+[node name="Place2" type="VBoxContainer" parent="Center/Content/PodiumRow" unique_id=1943861710]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="RankLabel" type="Label" parent="Center/Content/PodiumRow/Place2" unique_id=1311459508]
+layout_mode = 2
+text = "2nd"
+horizontal_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Center/Content/PodiumRow/Place2" unique_id=1295349433]
+layout_mode = 2
+text = "—"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Center/Content/PodiumRow/Place2" unique_id=1370415777]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 1
+
+[node name="Pedestal" type="ColorRect" parent="Center/Content/PodiumRow/Place2" unique_id=2080597379]
+custom_minimum_size = Vector2(110, 120)
+layout_mode = 2
+color = Color(0.75, 0.75, 0.78, 1)
+
+[node name="Place1" type="VBoxContainer" parent="Center/Content/PodiumRow" unique_id=632227426]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="RankLabel" type="Label" parent="Center/Content/PodiumRow/Place1" unique_id=278843888]
+layout_mode = 2
+text = "1st"
+horizontal_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Center/Content/PodiumRow/Place1" unique_id=689218501]
+layout_mode = 2
+text = "—"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Center/Content/PodiumRow/Place1" unique_id=101330531]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 1
+
+[node name="Pedestal" type="ColorRect" parent="Center/Content/PodiumRow/Place1" unique_id=1012004541]
+custom_minimum_size = Vector2(110, 170)
+layout_mode = 2
+color = Color(1, 0.84, 0.2, 1)
+
+[node name="Place3" type="VBoxContainer" parent="Center/Content/PodiumRow" unique_id=27187666]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="RankLabel" type="Label" parent="Center/Content/PodiumRow/Place3" unique_id=671793451]
+layout_mode = 2
+text = "3rd"
+horizontal_alignment = 1
+
+[node name="NameLabel" type="Label" parent="Center/Content/PodiumRow/Place3" unique_id=721142159]
+layout_mode = 2
+text = "—"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Center/Content/PodiumRow/Place3" unique_id=1261500051]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 1
+
+[node name="Pedestal" type="ColorRect" parent="Center/Content/PodiumRow/Place3" unique_id=1027667966]
+custom_minimum_size = Vector2(110, 90)
+layout_mode = 2
+color = Color(0.8, 0.5, 0.2, 1)
+
+[node name="ReturnButton" type="Button" parent="Center/Content" unique_id=2038094569]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Return to Menu"

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ccybjuia5y2p3"]
+
+[ext_resource type="Script" uid="uid://gfd7ydcveo76" path="res://scenes/player/Player.gd" id="1_gfjak"]
+[ext_resource type="PackedScene" uid="uid://dkphttrbvix0p" path="res://assets/models/characters/character-a.glb" id="2_4kuee"]
+[ext_resource type="PackedScene" uid="uid://xuebdy64gw5d" path="res://scenes/weapons/Blaster.tscn" id="2_524rm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_524rm"]
+radius = 0.4
+height = 2.7
+
+[node name="Player" type="CharacterBody3D" unique_id=1393132415]
+collision_layer = 2
+script = ExtResource("1_gfjak")
+weapon_scene = ExtResource("2_524rm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=651359752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+shape = SubResource("CapsuleShape3D_524rm")
+
+[node name="Model" parent="." unique_id=483693673 instance=ExtResource("2_4kuee")]
+
+[node name="CameraMount" type="SpringArm3D" parent="." unique_id=1551539822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+spring_length = 6.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraMount" unique_id=810472934]
+
+[node name="WeaponMount" type="Node3D" parent="." unique_id=673266315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.6, 0.3)
+
+[node name="Nametag" type="Label3D" parent="." unique_id=311572092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+billboard = 1
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=507639361]

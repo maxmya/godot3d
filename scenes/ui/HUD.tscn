@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://bghcilmgqjdtp"]
+
+[ext_resource type="Script" uid="uid://dsst1qbpn5cb" path="res://scenes/ui/HUD.gd" id="1_kw0id"]
+
+[node name="HUD" type="CanvasLayer" unique_id=400673538]
+script = ExtResource("1_kw0id")
+
+[node name="Root" type="Control" parent="." unique_id=1466643681]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BottomLeftMargin" type="MarginContainer" parent="Root" unique_id=56093257]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 623.0
+offset_right = 268.0
+offset_bottom = 696.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="StatsBox" type="VBoxContainer" parent="Root/BottomLeftMargin" unique_id=809750390]
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="Root/BottomLeftMargin/StatsBox" unique_id=735865831]
+custom_minimum_size = Vector2(220, 22)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="AmmoLabel" type="Label" parent="Root/BottomLeftMargin/StatsBox" unique_id=69497130]
+layout_mode = 2
+text = "Ammo: 12 / 12"
+
+[node name="TopCenterBox" type="VBoxContainer" parent="Root" unique_id=1933225537]
+layout_mode = 0
+offset_left = 596.0
+offset_top = 16.0
+offset_right = 684.0
+offset_bottom = 82.0
+alignment = 1
+
+[node name="RoundTimerLabel" type="Label" parent="Root/TopCenterBox" unique_id=1062704042]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "03:00"
+horizontal_alignment = 1
+
+[node name="RoundLabel" type="Label" parent="Root/TopCenterBox" unique_id=1756271551]
+layout_mode = 2
+text = "Round 1 / 3"
+horizontal_alignment = 1
+
+[node name="TopRightMargin" type="MarginContainer" parent="Root" unique_id=702519621]
+layout_mode = 0
+offset_left = 1156.0
+offset_top = 16.0
+offset_right = 1256.0
+offset_bottom = 60.0
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+
+[node name="ScoreLabel" type="Label" parent="Root/TopRightMargin" unique_id=1295348518]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Score: 0"
+
+[node name="ScoreboardPanel" type="Panel" parent="Root" unique_id=9720535]
+visible = false
+custom_minimum_size = Vector2(340, 260)
+layout_mode = 0
+offset_left = 470.0
+offset_top = 230.0
+offset_right = 810.0
+offset_bottom = 490.0
+
+[node name="ScoreboardBox" type="VBoxContainer" parent="Root/ScoreboardPanel" unique_id=566666772]
+layout_mode = 0
+
+[node name="ScoreboardTitle" type="Label" parent="Root/ScoreboardPanel/ScoreboardBox" unique_id=282264160]
+layout_mode = 2
+text = "SCOREBOARD"
+horizontal_alignment = 1
+
+[node name="EntriesList" type="VBoxContainer" parent="Root/ScoreboardPanel/ScoreboardBox" unique_id=95544233]
+layout_mode = 2

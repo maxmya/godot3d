@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cqbe1gg0lsf8d"]
+
+[ext_resource type="Script" uid="uid://c4o0kd0jnds4e" path="res://scenes/monsters/Monster.gd" id="1_fh85r"]
+[ext_resource type="PackedScene" uid="uid://de6nu40k6r2lm" path="res://assets/models/prototype/animal-bison.glb" id="2_l7j41"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wrw6h"]
+size = Vector3(2.5, 2.1, 1.4)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2kgtq"]
+radius = 1.8
+
+[node name="Monster" type="CharacterBody3D" unique_id=1430544507]
+collision_layer = 4
+script = ExtResource("1_fh85r")
+
+[node name="Model" parent="." unique_id=1847948089 instance=ExtResource("2_l7j41")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=261019832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("BoxShape3D_wrw6h")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=178734948]
+path_desired_distance = 0.5
+target_desired_distance = 1.5
+
+[node name="AttackArea" type="Area3D" parent="." unique_id=426778621]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=952119019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("SphereShape3D_2kgtq")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1957933648]
+
+[node name="HealthLabel" type="Label3D" parent="." unique_id=779038215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+billboard = 1
+modulate = Color(1, 0.25, 0.25, 1)

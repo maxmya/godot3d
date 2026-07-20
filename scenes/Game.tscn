@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://lqayovdkowsh"]
+
+[ext_resource type="Script" uid="uid://cxngcmm84ijb5" path="res://scenes/Game.gd" id="1_cpr0p"]
+[ext_resource type="PackedScene" uid="uid://bghcilmgqjdtp" path="res://scenes/ui/HUD.tscn" id="2_78awf"]
+[ext_resource type="PackedScene" uid="uid://cfq0ad78s67a0" path="res://scenes/ui/Podium.tscn" id="3_s0nni"]
+
+[node name="Game" type="Node" unique_id=807042051]
+script = ExtResource("1_cpr0p")
+
+[node name="MapHolder" type="Node3D" parent="." unique_id=1957232518]
+
+[node name="Players" type="Node3D" parent="." unique_id=307280768]
+
+[node name="Monsters" type="Node3D" parent="." unique_id=799720531]
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=866757282]
+_spawnable_scenes = PackedStringArray("uid://ccybjuia5y2p3")
+spawn_path = NodePath("../Players")
+
+[node name="MonsterSpawner" type="MultiplayerSpawner" parent="." unique_id=1602256261]
+_spawnable_scenes = PackedStringArray("uid://cqbe1gg0lsf8d")
+spawn_path = NodePath("../Monsters")
+
+[node name="HUD" parent="." unique_id=400673538 instance=ExtResource("2_78awf")]
+
+[node name="Podium" parent="." unique_id=1661851482 instance=ExtResource("3_s0nni")]

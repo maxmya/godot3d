@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://xuebdy64gw5d"]
+
+[ext_resource type="Script" uid="uid://dtvbc3t06hern" path="res://scenes/weapons/Blaster.gd" id="1_8ou35"]
+[ext_resource type="PackedScene" uid="uid://drwscjcblo1rs" path="res://assets/models/weapons/blaster-a.glb" id="2_gpbd6"]
+[ext_resource type="AudioStream" uid="uid://diiijgw26p0e" path="res://assets/audio/scifi/laserSmall_000.ogg" id="3_tadt6"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h1ilt"]
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 12.0
+scale_min = 0.05
+scale_max = 0.12
+color = Color(1, 0.9, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vanjl"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_0lbuy"]
+material = SubResource("StandardMaterial3D_vanjl")
+size = Vector2(0.25, 0.25)
+
+[node name="Blaster" type="Node3D" unique_id=1333772595]
+script = ExtResource("1_8ou35")
+
+[node name="Model" parent="." unique_id=403884905 instance=ExtResource("2_gpbd6")]
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=790600490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.4)
+
+[node name="HitScan" type="RayCast3D" parent="Muzzle" unique_id=341347226]
+target_position = Vector3(0, 0, -40)
+collision_mask = 7
+
+[node name="FireSound" type="AudioStreamPlayer3D" parent="Muzzle" unique_id=192552323]
+stream = ExtResource("3_tadt6")
+
+[node name="MuzzleFlash" type="GPUParticles3D" parent="Muzzle" unique_id=251585507]
+emitting = false
+amount = 60
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_h1ilt")
+draw_pass_1 = SubResource("QuadMesh_0lbuy")
